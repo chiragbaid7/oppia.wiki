@@ -47,6 +47,7 @@ A schema is just a dictionary that takes the form described below:
     * `unicode`: The `str` type in Python 3, which was the `unicode` type in Python 2. This type also accepts a `bytes` object, which will be automatically decoded according to UTF-8 during normalization.
     * `list`
     * `dict`
+    * 'variable_keys_dict': A dictionary with varirable number of keys and values.
     * `html`: A string (`bytes` or `str` in Python 3) with HTML code. When normalized, the HTML code will be sanitized by `core.domain.html_cleaner.clean()`. A `bytes` object may also be provided, which will be automatically decoded acording to UTF-8 during normalization.
     * `custom`: A custom object type defined in `extensions/objects/models/objects.py`.
     * `object_dict`: A dictionary that corresponds to a domain object (an object whose class is defined in the domain layer).
@@ -103,6 +104,29 @@ A schema is just a dictionary that takes the form described below:
       In an editor, the fields for the properties will appear in the same order as they appear in the list.
 
     * `description` (optional): A human-readable description.
+
+    * If the type is `variable_keys_dict`, the following keys apply:
+
+      * `keys` (required): A schema that defines the type of keys present in the dictionary.
+      * `values` (required): A schema that defines the type of values present in the dictionary.
+
+      For example, if there is a dictionary with varable of no of keys and values of same type. We require the following schema:
+
+      ```json
+      {
+        "type": "variable_keys_dict",
+	"keys": {
+	     "schema": {
+		"type": "basestring"
+              }
+        },
+	"values": {
+	      "schema": {
+		"type": "float"
+	      }
+	}
+      }
+      ```
 
 The code that handles schemas is in [`schema_utils.py`](https://github.com/oppia/oppia/blob/develop/schema_utils.py).
 
